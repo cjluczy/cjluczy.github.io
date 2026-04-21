@@ -1,0 +1,44 @@
+extends includes/layout.pug
+
+block content
+  #page
+    #article-container.container.custom-tool-page.list-page
+      .custom-tool-hero
+        span.custom-tool-badge= 'Browse'
+        h1.custom-tool-title= page.title || '文章列表'
+        p.custom-tool-description= '按分类浏览全部文章，也可以结合关键词快速缩小范围。'
+
+      .custom-stat-grid
+        .custom-stat-card
+          span.custom-stat-label= '文章数'
+          strong#list-page-stat-posts.custom-stat-value --
+        .custom-stat-card
+          span.custom-stat-label= '分类数'
+          strong#list-page-stat-categories.custom-stat-value --
+        .custom-stat-card
+          span.custom-stat-label= '标签数'
+          strong#list-page-stat-tags.custom-stat-value --
+
+      .custom-tool-panel
+        .custom-input-shell
+          i.fas.fa-filter
+          input#list-page-input(type='search' placeholder='筛选标题、摘要、标签')
+          button#list-page-clear(type='button')= '清空'
+
+        .custom-filter-section
+          span.custom-filter-label= '分类筛选'
+          #list-page-categories.custom-chip-row
+
+        .custom-toolbar-meta
+          span#list-page-summary= '正在加载文章...'
+          span#list-page-filter-tip
+
+      #list-page-empty.custom-empty-state(style='display:none;')
+        i.fas.fa-list
+        h2= '当前筛选下没有文章'
+        p= '你可以切换分类，或者清空关键词后再试试看。'
+
+      #list-page-results.custom-post-grid
+
+  include includes/custom-page-post-data.pug
+  script(src=url_for('/js/custom-pages.js'))

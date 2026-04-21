@@ -1,0 +1,29 @@
+extends includes/layout.pug
+
+block content
+  #page
+    #article-container.container.custom-tool-page.search-page
+      .custom-tool-hero
+        span.custom-tool-badge= 'Search'
+        h1.custom-tool-title= page.title || '搜索'
+        p.custom-tool-description= '输入标题、摘要、标签或分类关键词，快速找到你想看的文章。'
+
+      .custom-tool-panel
+        .custom-input-shell
+          i.fas.fa-search
+          input#search-page-input(type='search' placeholder='搜索文章标题、摘要、标签、分类')
+          button#search-page-clear(type='button')= '清空'
+
+        .custom-toolbar-meta
+          span#search-page-count= '正在加载文章...'
+          span#search-page-query-tip
+
+      #search-page-empty.custom-empty-state(style='display:none;')
+        i.fas.fa-folder-open
+        h2= '暂未找到匹配文章'
+        p= '可以试试文章标题、分类名称，或者更短一点的关键词。'
+
+      #search-page-results.custom-post-grid
+
+  include includes/custom-page-post-data.pug
+  script(src=url_for('/js/custom-pages.js'))

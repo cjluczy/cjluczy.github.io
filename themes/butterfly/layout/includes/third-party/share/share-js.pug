@@ -1,0 +1,5 @@
+- const postCover = is_post() ? get_post_cover(page) : null
+- const coverVal = is_post() && get_post_cover_type(page) === 'img' ? postCover : theme.avatar.img
+.social-share(data-image=url_for(coverVal) data-sites= theme.share.sharejs.sites)
+link(rel='stylesheet' href=url_for(theme.asset.sharejs_css) media="print" onload="this.media='all'")
+script(src=url_for(theme.asset.sharejs) defer)

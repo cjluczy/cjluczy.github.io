@@ -1,0 +1,261 @@
+.custom-tool-page
+  .custom-tool-hero
+    position: relative
+    margin-bottom: 28px
+    padding: 28px
+    background: linear-gradient(135deg, rgba(73, 177, 245, .16), rgba(0, 196, 182, .12))
+    border: 1px solid rgba(73, 177, 245, .18)
+    addBorderRadius(18)
+
+  .custom-tool-badge
+    display: inline-flex
+    align-items: center
+    margin-bottom: 14px
+    padding: 6px 12px
+    color: var(--font-color)
+    font-size: .82rem
+    font-weight: 700
+    letter-spacing: .08em
+    text-transform: uppercase
+    background: rgba(255, 255, 255, .5)
+    addBorderRadius(999, false)
+
+  .custom-tool-title
+    margin: 0 0 10px
+    font-size: 2.2rem
+    line-height: 1.2
+
+  .custom-tool-description
+    margin: 0
+    color: var(--card-meta)
+    font-size: 1rem
+    line-height: 1.9
+
+  .custom-tool-panel
+    @extend .cardHover
+    margin-bottom: 28px
+    padding: 24px
+
+  .custom-input-shell
+    display: flex
+    align-items: center
+    gap: 12px
+    padding: 14px 16px
+    background: var(--card-bg)
+    border: 1px solid var(--light-grey)
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25)
+    addBorderRadius(14)
+
+    i
+      color: var(--btn-bg)
+      font-size: 1rem
+
+    input
+      flex: 1
+      min-width: 0
+      color: var(--font-color)
+      font-size: 1rem
+      background: transparent
+      border: 0
+      outline: 0
+
+      &::placeholder
+        color: var(--card-meta)
+
+    button
+      padding: 8px 14px
+      color: #fff
+      font-weight: 600
+      background: linear-gradient(135deg, var(--default-bg-color), var(--btn-bg))
+      border: 0
+      cursor: pointer
+      transition: transform .2s ease, box-shadow .2s ease
+      addBorderRadius(999, false)
+
+      &:hover
+        transform: translateY(-1px)
+        box-shadow: 0 10px 20px rgba(73, 177, 245, .18)
+
+  .custom-toolbar-meta
+    display: flex
+    flex-wrap: wrap
+    gap: 10px 16px
+    margin-top: 16px
+    color: var(--card-meta)
+    font-size: .95rem
+
+  .custom-stat-grid
+    display: grid
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    gap: 16px
+    margin-bottom: 24px
+
+  .custom-stat-card
+    @extend .cardHover
+    display: flex
+    flex-direction: column
+    gap: 8px
+    padding: 20px
+
+  .custom-stat-label
+    color: var(--card-meta)
+    font-size: .92rem
+
+  .custom-stat-value
+    color: var(--font-color)
+    font-size: 2rem
+    line-height: 1
+
+  .custom-filter-section
+    margin-top: 20px
+
+  .custom-filter-label
+    display: inline-block
+    margin-bottom: 12px
+    font-weight: 600
+
+  .custom-chip-row
+    display: flex
+    flex-wrap: wrap
+    gap: 10px
+
+  .custom-chip
+    padding: 8px 14px
+    color: var(--font-color)
+    background: var(--card-bg)
+    border: 1px solid var(--light-grey)
+    cursor: pointer
+    transition: all .2s ease
+    addBorderRadius(999, false)
+
+    &:hover,
+    &.is-active
+      color: #fff
+      background: var(--btn-bg)
+      border-color: var(--btn-bg)
+
+  .custom-post-grid
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    gap: 18px
+
+  .custom-post-card
+    @extend .cardHover
+    display: flex
+    flex-direction: column
+    justify-content: space-between
+    min-height: 260px
+    padding: 22px
+
+  .custom-post-card__meta
+    margin-bottom: 12px
+    color: var(--card-meta)
+    font-size: .9rem
+
+  .custom-post-card__title
+    margin: 0 0 14px
+    font-size: 1.25rem
+    line-height: 1.5
+
+    a
+      color: var(--font-color)
+
+      &:hover
+        color: var(--btn-bg)
+
+  .custom-post-card__excerpt
+    margin: 0
+    color: var(--font-color)
+    line-height: 1.9
+    opacity: .86
+    @extend .limit-more-line
+    -webkit-line-clamp: 4
+
+  .custom-post-card__footer
+    display: flex
+    align-items: flex-end
+    justify-content: space-between
+    gap: 12px
+    margin-top: 18px
+
+  .custom-taxonomy-group
+    display: flex
+    flex-wrap: wrap
+    gap: 8px
+
+  .custom-taxonomy
+    padding: 6px 10px
+    color: var(--btn-bg)
+    font-size: .85rem
+    background: rgba(73, 177, 245, .12)
+    addBorderRadius(999, false)
+
+    &:hover
+      color: #fff
+      background: var(--btn-bg)
+
+    &.category
+      color: #ff7242
+      background: rgba(255, 114, 66, .12)
+
+      &:hover
+        background: #ff7242
+
+  .custom-post-card__link
+    flex-shrink: 0
+    color: var(--btn-bg)
+    font-weight: 600
+
+  .custom-empty-state
+    @extend .cardHover
+    display: flex
+    flex-direction: column
+    align-items: center
+    gap: 10px
+    padding: 42px 20px
+    color: var(--card-meta)
+    text-align: center
+
+    i
+      color: var(--btn-bg)
+      font-size: 2rem
+
+    h2
+      margin: 0
+      color: var(--font-color)
+      font-size: 1.4rem
+
+    p
+      margin: 0
+      max-width: 30rem
+      line-height: 1.8
+
+  mark
+    padding: 0 .2em
+    color: inherit
+    background: rgba(255, 196, 79, .45)
+    addBorderRadius(4)
+
+  +maxWidth900()
+    .custom-post-grid
+      grid-template-columns: 1fr
+
+  +maxWidth768()
+    .custom-tool-hero
+      padding: 22px 18px
+
+    .custom-tool-title
+      font-size: 1.8rem
+
+    .custom-tool-panel
+      padding: 18px
+
+    .custom-input-shell
+      flex-wrap: wrap
+      align-items: stretch
+
+      button
+        width: 100%
+
+    .custom-stat-grid
+      grid-template-columns: 1fr

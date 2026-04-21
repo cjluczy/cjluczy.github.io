@@ -1,0 +1,14 @@
+- const customPagePosts = []
+- site.posts.sort('date', -1).each(function(post) {
+  - const title = post.title || _p('no_title')
+  - const rawText = post.description || post.excerpt || post.content || ''
+  - const plainText = rawText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+  - const excerpt = plainText.length > 180 ? plainText.slice(0, 177) + '...' : plainText
+  - const categories = []
+  - const tags = []
+  - if (post.categories) post.categories.each(function(category) { categories.push({ name: category.name, url: url_for(category.path) }) })
+  - if (post.tags) post.tags.each(function(tag) { tags.push({ name: tag.name, url: url_for(tag.path) }) })
+  - customPagePosts.push({ title: title, url: url_for(post.link || post.path), date: date(post.date, config.date_format), isoDate: date_xml(post.date), timestamp: post.date ? post.date.valueOf() : 0, excerpt: excerpt, categories: categories, tags: tags })
+- })
+
+script#custom-page-post-data(type='application/json')!= JSON.stringify(customPagePosts)
