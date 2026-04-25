@@ -1056,8 +1056,11 @@ css_prefix: true
 inject:
   head:
     - <link rel="stylesheet" href="/css/custom.css">
+    - <link rel="stylesheet" href="/live2d/blog-ai.css">
   bottom:
     - <div class="aplayer no-destroy" data-id="2379161415" data-server="netease" data-type="playlist" data-fixed="true" data-autoplay="false" data-lrcType="-1" data-mutex="true" data-listmaxheight="300px" data-theme="#49b1f5" data-mini="true"> </div>
+    - <script defer src="/live2d/blog-ai-config.js"></script>
+    - <script defer src="/live2d/blog-ai.js"></script>
 
 # CDN 设置
 # 不要修改以下设置，除非你知道它们如何工作
