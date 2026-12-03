@@ -13,8 +13,6 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v3
         with:
@@ -32,22 +30,20 @@ jobs:
       - name: Install Hexo CLI
         run: npm install -g hexo-cli
 
-      - name: Remove leftover submodule files
-        run: |
-          rm -rf .deploy_git
-          rm -f .gitmodules
-
-      - name: Add .nojekyll
-        run: touch .nojekyll
-
       - name: Build
         run: |
           hexo clean
           hexo generate
+          touch public/.nojekyll
 
-      - name: Deploy to GitHub Pages
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.HEXO_SECRET }}
-          publish_dir: ./public
-          force_orphan: true
+      - name: Deploy to master
+        env:
+          HEXO_SECRET: ${{ secrets.HEXO_SECRET }}
+        run: |
+          cd public
+          git init
+          git config user.name "cjluczy"
+          git config user.email "2460619562@qq.com"
+          git add -A
+          git commit -m "Auto deploy: $(date '+%Y-%m-%d %H:%M:%S')"
+          git push -f https://x-access-token:${HEXO_SECRET}@github.com/cjluczy/cjluczy.github.io.git master
