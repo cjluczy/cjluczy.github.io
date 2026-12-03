@@ -1,3 +1,10 @@
+---
+title: 从概念到可运行控制台：Multi-Agent Quant 项目实践记录
+date: 2026-04-20 21:00:00
+categories: [项目产品]
+tags: [量化交易系统]
+---
+
 # 从概念到可运行控制台：Multi-Agent Quant 项目实践记录
 
 ## 一、为什么要做这个项目
