@@ -215,7 +215,7 @@ def fetch_solidot_rss(limit=8):
 def fetch_crypto():
     try:
         url = ("https://api.coingecko.com/api/v3/simple/price"
-               "?ids=bitcoin,ethereum,solana,binancecoin,ripple,dogecoin"
+               "?ids=bitcoin,ethereum,solana,binancecoin,ripple,dogecoin,cardano,avalanche-2,polkadot,chainlink,polygon-pos,tron"
                "&vs_currencies=usd"
                "&include_24hr_change=true"
                "&include_24hr_vol=true"
@@ -226,6 +226,8 @@ def fetch_crypto():
         mapping = {
             "bitcoin": "BTC", "ethereum": "ETH", "solana": "SOL",
             "binancecoin": "BNB", "ripple": "XRP", "dogecoin": "DOGE",
+            "cardano": "ADA", "avalanche-2": "AVAX", "polkadot": "DOT",
+            "chainlink": "LINK", "polygon-pos": "MATIC", "tron": "TRX",
         }
         results = []
         for cid, sym in mapping.items():
@@ -236,6 +238,7 @@ def fetch_crypto():
                     "price_usd": d.get("usd"),
                     "change_24h": round(d.get("usd_24h_change") or 0, 2),
                     "market_cap": d.get("usd_market_cap"),
+                    "volume_24h": d.get("usd_24h_vol"),
                 })
         return results
     except Exception as e:
@@ -245,11 +248,11 @@ def fetch_crypto():
 def fetch_us_stocks():
     """用 Yahoo Finance 免费 API 抓美股行情（海外可访问）"""
     try:
-        symbols = ["AAPL", "MSFT", "NVDA", "TSLA", "SPY"]
+        symbols = ["AAPL", "MSFT", "NVDA", "TSLA", "AMZN", "GOOGL", "META", "NFLX", "AMD", "SPY"]
         results = []
         for s in symbols:
             try:
-                url = f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?interval=1d&range=1d"
+                url = f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?interval=1d&range=5d"
                 data = safe_json(http_get(url, timeout=10))
                 result = (data.get("chart") or {}).get("result") or []
                 if not result:
@@ -262,10 +265,21 @@ def fetch_us_stocks():
                     change_pct = round((price - prev_close) / prev_close * 100, 2)
                 else:
                     change_pct = None
+                # 抓取近 5 日收盘价，用于计算周涨跌
+                timestamps = r0.get("timestamp") or []
+                quotes = (r0.get("indicators") or {}).get("quote") or [{}]
+                closes = (quotes[0] or {}).get("close") or []
+                week_change = None
+                if len(closes) >= 2 and closes[0] and price:
+                    try:
+                        week_change = round((price - closes[0]) / closes[0] * 100, 2)
+                    except Exception:
+                        pass
                 results.append({
                     "symbol": s,
                     "price": round(price, 2) if price else None,
                     "change_pct": change_pct,
+                    "week_change_pct": week_change,
                 })
             except Exception:
                 continue
@@ -351,7 +365,7 @@ def fetch_cnbc():
 
 
 # ---------- 大模型调用 ----------
-def call_siliconflow(messages, temperature=0.4, max_tokens=3500):
+def call_siliconflow(messages, temperature=0.4, max_tokens=6000):
     if not SILICONFLOW_API_KEY:
         raise RuntimeError("SILICONFLOW_API_KEY 未配置")
     payload = {
@@ -550,11 +564,16 @@ def build_all():
         """你是开源领域博主。基于以下两个数据源，写一篇中文博客：
 
 【要求】
-1. 字数 800-1200 字
-2. 对比分析：「今日 Trending」vs「近 7 天 star 增速榜」的重合与差异，为什么？
-3. 挑 5-6 个最有代表性的项目，每个 100-150 字点评（亮点 / 适用场景 / 为什么火 / star 数据）
-4. 结尾「开源风向观察」200 字：本周最活跃的赛道
-5. 有数据、有对比、有观点
+1. **字数 2000-2500 字**（这是硬指标，必须写满，不要为了凑字数堆废话）
+2. 对比分析：「今日 Trending」vs「近 7 天 star 增速榜」的重合与差异，为什么？用 300-400 字分析榜单逻辑
+3. **挑 10-12 个最有代表性的项目**，每个项目 200-300 字深度点评，必须包含：
+   - 项目名称 + 语言 + star 数
+   - 核心亮点（技术突破点，不是泛泛而谈）
+   - 适用场景（具体到开发者画像）
+   - 为什么火（市场需求 / 技术趋势 / 社区传播）
+   - 与同类项目的对比优势（如果能想到）
+4. 结尾「开源风向观察」300-400 字：本周最活跃的赛道、趋势判断、对国内开发者的启示
+5. 有数据、有对比、有观点、有具体技术细节（不要只写"很厉害"这种空话）
 6. 直接输出 Markdown 正文
 
 【重要约束】只输出最终文章本身，不要输出任何思考过程、选题决策、新闻评估、计划说明、字数计算。读者看到的应该就是最终文章，不是你的草稿。
@@ -575,11 +594,15 @@ def build_all():
         """你是科技评论博主。基于以下三个数据源，写一篇中文博客：
 
 【要求】
-1. 字数 800-1200 字
-2. 挑 6-8 条最有价值的新闻，每条 100-150 字点评（事件 + 行业影响 + 对国内读者的意义）
+1. **字数 2000-2500 字**（这是硬指标，必须写满）
+2. **挑 12-15 条最有价值的新闻**，每条 180-250 字深度点评，必须包含：
+   - 事件本身（50 字讲清是什么）
+   - 技术细节/关键参数（不是泛泛而谈，要给具体数字、版本、规格）
+   - 行业影响（对上下游产业链的影响）
+   - 对国内开发者/企业的具体意义（可落地的建议）
 3. 国内外混合编排：国外（HN）+ 国内（36Kr）+ 中立科技媒体（Solidot）
-4. 重点写"AI 相关"和"开发者工具"类新闻
-5. 结尾「今日科技风向」150-200 字
+4. **重点写「AI 相关」和「开发者工具」类新闻**，其他次要新闻可以一笔带过
+5. 结尾「今日科技风向」300-400 字：本周技术趋势总结、对国内创业者的启示
 6. 直接输出 Markdown 正文
 
 【重要约束】只输出最终文章本身，不要输出任何思考过程、选题决策、新闻评估、计划说明、字数计算。读者看到的应该就是最终文章，不是你的草稿。
@@ -600,14 +623,20 @@ def build_all():
         """你是加密货币/美股分析师。基于以下行情数据，写一篇中文博客：
 
 【要求】
-1. 字数 800-1200 字
-2. 开头一段「市场总览」：今天整体是涨还是跌
-3. 表格 1：加密货币行情（币种 / 价格 / 24h 涨跌 / 市值）
-4. 表格 2：美股龙头行情（代码 / 价格 / 日期）
-5. 「市场情绪解读」：结合恐慌贪婪指数（Fear & Greed），分析当前市场处于恐慌/贪婪/中性的哪个区间
-6. 结尾「明日展望」100-150 字
-7. **结尾固定加**：⚠️ 免责声明：本文仅为信息整理与观点分享，不构成任何投资建议。投资有风险，入市需谨慎。
-8. 直接输出 Markdown 正文
+1. **字数 2000-2500 字**（这是硬指标）
+2. 开头「市场总览」400-500 字：今天整体是涨还是跌、涨跌幅度、哪些板块领涨领跌、市场整体氛围
+3. **表格 1：加密货币行情**（币种 / 价格 / 24h 涨跌 / 市值 / 24h 成交量），完整列出数据源里的所有 12 个币种
+4. **表格 2：美股龙头行情**（代码 / 价格 / 当日涨跌 / 近 5 日涨跌），完整列出数据源里的所有 10 个股票
+5. 「技术分析」400-500 字：
+   - BTC 当前价位处于什么位置（历史高位/低位/中枢）
+   - 关键支撑位和阻力位（基于当前价格推算）
+   - 成交量是否异常放大或萎缩
+   - 美股科技板块整体估值处于什么水平
+6. 「市场情绪解读」400-500 字：结合恐慌贪婪指数（Fear & Greed），分析当前市场处于恐慌/贪婪/中性的哪个区间，这个情绪水平意味着什么，历史上类似情绪后的市场走势
+7. 「板块联动分析」300-400 字：加密市场和美股科技股的相关性、资金在不同资产间的轮动迹象
+8. 结尾「明日展望」200-300 字：重点关注的催化剂、关键价位、操作策略建议
+9. **结尾固定加**：⚠️ 免责声明：本文仅为信息整理与观点分享，不构成任何投资建议。投资有风险，入市需谨慎。
+10. 直接输出 Markdown 正文
 
 【重要约束】只输出最终文章本身，不要输出任何思考过程、选题决策、新闻评估、计划说明、字数计算。读者看到的应该就是最终文章，不是你的草稿。
 
@@ -638,10 +667,18 @@ def build_all():
         """你是财经评论员。基于以下财经热点新闻，写一篇中文博客：
 
 【要求】
-1. 字数 800-1200 字
-2. 挑 5-8 条最影响市场的真实新闻（**必须严格基于输入数据，不要编造数据中没有的事件**）
-3. 每条分析：事件 + 对股市/行业/板块的潜在影响
-4. 结尾「热点点评 + 投资观察」200-300 字
+1. **字数 2000-2500 字**（这是硬指标）
+2. **挑 10-12 条最影响市场的真实新闻**（**必须严格基于输入数据，不要编造数据中没有的事件**），每条 180-250 字深度分析：
+   - 事件本身（50 字讲清是什么）
+   - 涉及的行业/板块
+   - 对股市的具体影响（哪些板块受益/承压）
+   - 短期和长期的不同影响判断
+3. 「热点主题归纳」300-400 字：把多条新闻归纳成 2-3 个主题（如"AI 监管"、"能源转型"、"地缘政治"），分析这些主题的内在关联
+4. 「投资观察」300-400 字：
+   - 当前市场的主线逻辑是什么
+   - 哪些板块存在超跌反弹机会
+   - 哪些板块需要规避风险
+   - 对普通投资者的实操建议
 5. **结尾固定加**：⚠️ 免责声明：本文仅为资讯整理与个人观点，不构成任何投资建议。投资有风险，入市需谨慎。
 6. 直接输出 Markdown 正文
 
