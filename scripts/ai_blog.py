@@ -383,6 +383,8 @@ def clean_llm_output(content):
     # 泄漏关键词：开头出现这些说明模型在写草稿
     leak_markers = [
         "首先，用户要求", "让我列出", "我需要选", "我需要确保",
+        "嗯，用户要求", "用户要求我", "用户给出了", "市场总览部分",
+        "我会按市值", "表格需要包含", "最后必须加上", "全文控制在",
         "新闻1:", "新闻1：", "新闻2:", "新闻2：", "新闻3:", "新闻3：",
         "事件背景", "我可以考虑包括", "我没有选",
         "我可以自己想一个标题", "输出格式：", "输出Markdown",
@@ -394,18 +396,31 @@ def clean_llm_output(content):
     head = content[:500]
     has_leak = any(m in head for m in leak_markers)
 
-    if not has_leak:
-        return content
+    if has_leak:
+        # 找到第一个一级标题（# 开头），从那里开始截断
+        lines = content.split("\n")
+        for i, line in enumerate(lines):
+            stripped = line.strip()
+            if stripped.startswith("# ") and not stripped.startswith("## "):
+                # 从这个标题开始保留
+                content = "\n".join(lines[i:]).strip()
+                break
 
-    # 找到第一个一级标题（# 开头），从那里开始截断
-    lines = content.split("\n")
-    for i, line in enumerate(lines):
-        stripped = line.strip()
-        if stripped.startswith("# ") and not stripped.startswith("## "):
-            # 从这个标题开始保留
-            return "\n".join(lines[i:]).strip()
+    # 去掉外层 ```markdown ... ``` 代码块包裹
+    content = content.strip()
+    if content.startswith("```"):
+        # 去掉第一行 ```markdown
+        lines = content.split("\n")
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        # 去掉末尾 ```
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        content = "\n".join(lines).strip()
+    # 截断后末尾可能残留 ``` 标记，去掉
+    if content.endswith("```"):
+        content = content[:-3].strip()
 
-    # 如果没找到标题，返回原文（兜底）
     return content
 
 
