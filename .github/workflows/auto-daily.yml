@@ -27,6 +27,7 @@ jobs:
       - name: Generate daily article
         env:
           SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           OUTPUT_DIR: source/_posts/auto
         run: python scripts/ai_blog.py daily
 
