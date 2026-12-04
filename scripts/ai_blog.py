@@ -236,24 +236,30 @@ def fetch_crypto():
 
 
 def fetch_us_stocks():
+    """用 Yahoo Finance 免费 API 抓美股行情（海外可访问）"""
     try:
-        symbols = ["aapl.us", "msft.us", "nvda.us", "tsla.us", "spx.us"]
+        symbols = ["AAPL", "MSFT", "NVDA", "TSLA", "SPY"]
         results = []
         for s in symbols:
             try:
-                url = f"https://stooq.com/q/l/?s={s}&f=sd2t2ohlcv&h&e=csv"
-                csv = http_get(url, timeout=10)
-                if not csv:
+                url = f"https://query1.finance.yahoo.com/v8/finance/chart/{s}?interval=1d&range=1d"
+                data = safe_json(http_get(url, timeout=10))
+                result = (data.get("chart") or {}).get("result") or []
+                if not result:
                     continue
-                lines = csv.strip().split("\n")
-                if len(lines) >= 2:
-                    fields = lines[1].split(",")
-                    if len(fields) >= 7 and fields[6] != "N/D":
-                        results.append({
-                            "symbol": fields[0],
-                            "price": fields[6],
-                            "date": fields[1],
-                        })
+                r0 = result[0] or {}
+                meta = r0.get("meta") or {}
+                price = meta.get("regularMarketPrice")
+                prev_close = meta.get("chartPreviousClose") or meta.get("previousClose")
+                if price and prev_close:
+                    change_pct = round((price - prev_close) / prev_close * 100, 2)
+                else:
+                    change_pct = None
+                results.append({
+                    "symbol": s,
+                    "price": round(price, 2) if price else None,
+                    "change_pct": change_pct,
+                })
             except Exception:
                 continue
         return results
@@ -314,6 +320,27 @@ def fetch_jin10_rss():
         return items
     except Exception as e:
         return [{"error": f"金十 RSS 抓取失败: {e}"}]
+
+
+def fetch_reuters_chinese():
+    """路透中文网财经 RSS（海外稳定可访问）"""
+    try:
+        xml_text = http_get("https://feed.read01.com/reuters/cnFinance.xml", timeout=15)
+        if not xml_text:
+            return [{"error": "路透中文 RSS 空"}]
+        root = ET.fromstring(xml_text)
+        items = []
+        for item in root.iter("item"):
+            title = item.findtext("title", "")
+            link = item.findtext("link", "")
+            desc = item.findtext("description", "")
+            desc = re.sub(r"<[^>]+>", "", desc)[:200]
+            items.append({"title": title, "url": link, "summary": desc, "source": "reuters_cn"})
+            if len(items) >= 10:
+                break
+        return items
+    except Exception as e:
+        return [{"error": f"路透中文 RSS 抓取失败: {e}"}]
 
 
 # ---------- 大模型调用 ----------
@@ -436,6 +463,7 @@ def build_all():
     fear_greed = fetch_fear_greed()
     finance_news = fetch_finance_news()
     jin10 = fetch_jin10_rss()
+    reuters_cn = fetch_reuters_chinese()
 
     today = datetime.date.today().strftime("%Y-%m-%d")
 
@@ -510,8 +538,16 @@ def build_all():
 {DATA}""",
     )
 
-    market_data = finance_news if is_data_valid(finance_news) else jin10
-    market_data_label = "东方财富" if is_data_valid(finance_news) else "金十数据(备源)"
+    # Market 篇：东方财富 → 金十 → 路透中文（三级降级）
+    if is_data_valid(finance_news):
+        market_data = finance_news
+        market_data_label = "东方财富"
+    elif is_data_valid(jin10):
+        market_data = jin10
+        market_data_label = "金十数据(备源)"
+    else:
+        market_data = reuters_cn
+        market_data_label = "路透中文(兜底)"
     print(f"\n  ℹ️  Market 篇使用数据源：{market_data_label}")
     generate_one(
         "market",
