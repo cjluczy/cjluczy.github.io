@@ -351,7 +351,7 @@ def fetch_cnbc():
 
 
 # ---------- 大模型调用 ----------
-def call_siliconflow(messages, temperature=0.7, max_tokens=3500):
+def call_siliconflow(messages, temperature=0.4, max_tokens=3500):
     if not SILICONFLOW_API_KEY:
         raise RuntimeError("SILICONFLOW_API_KEY 未配置")
     payload = {
@@ -370,7 +370,43 @@ def call_siliconflow(messages, temperature=0.7, max_tokens=3500):
     )
     with urllib.request.urlopen(req, timeout=180) as resp:
         result = json.loads(resp.read().decode("utf-8"))
-    return result["choices"][0]["message"]["content"]
+    content = result["choices"][0]["message"]["content"]
+    return clean_llm_output(content)
+
+
+# ---------- LLM 输出清洗（兜底：去掉思考过程泄漏）----------
+def clean_llm_output(content):
+    """如果 LLM 把"思考过程"泄漏到正文里，自动截断到正式标题开始的位置"""
+    if not content:
+        return content
+
+    # 泄漏关键词：开头出现这些说明模型在写草稿
+    leak_markers = [
+        "首先，用户要求", "让我列出", "我需要选", "我需要确保",
+        "新闻1:", "新闻1：", "新闻2:", "新闻2：", "新闻3:", "新闻3：",
+        "事件背景", "我可以考虑包括", "我没有选",
+        "我可以自己想一个标题", "输出格式：", "输出Markdown",
+        "确保字数", "语言：中文", "基于输入数据：",
+        "现在，写分析时", "现在，选定的新闻",
+    ]
+
+    # 检查开头 500 字符内是否有泄漏关键词
+    head = content[:500]
+    has_leak = any(m in head for m in leak_markers)
+
+    if not has_leak:
+        return content
+
+    # 找到第一个一级标题（# 开头），从那里开始截断
+    lines = content.split("\n")
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped.startswith("# ") and not stripped.startswith("## "):
+            # 从这个标题开始保留
+            return "\n".join(lines[i:]).strip()
+
+    # 如果没找到标题，返回原文（兜底）
+    return content
 
 
 # ---------- 正文内插图 ----------
@@ -493,6 +529,8 @@ def build_all():
 5. 有数据、有对比、有观点
 6. 直接输出 Markdown 正文
 
+【重要约束】只输出最终文章本身，不要输出任何思考过程、选题决策、新闻评估、计划说明、字数计算。读者看到的应该就是最终文章，不是你的草稿。
+
 【数据】
 {DATA}""",
     )
@@ -515,6 +553,8 @@ def build_all():
 4. 重点写"AI 相关"和"开发者工具"类新闻
 5. 结尾「今日科技风向」150-200 字
 6. 直接输出 Markdown 正文
+
+【重要约束】只输出最终文章本身，不要输出任何思考过程、选题决策、新闻评估、计划说明、字数计算。读者看到的应该就是最终文章，不是你的草稿。
 
 【数据】
 {DATA}""",
@@ -540,6 +580,8 @@ def build_all():
 6. 结尾「明日展望」100-150 字
 7. **结尾固定加**：⚠️ 免责声明：本文仅为信息整理与观点分享，不构成任何投资建议。投资有风险，入市需谨慎。
 8. 直接输出 Markdown 正文
+
+【重要约束】只输出最终文章本身，不要输出任何思考过程、选题决策、新闻评估、计划说明、字数计算。读者看到的应该就是最终文章，不是你的草稿。
 
 【数据】
 {DATA}""",
@@ -574,6 +616,8 @@ def build_all():
 4. 结尾「热点点评 + 投资观察」200-300 字
 5. **结尾固定加**：⚠️ 免责声明：本文仅为资讯整理与个人观点，不构成任何投资建议。投资有风险，入市需谨慎。
 6. 直接输出 Markdown 正文
+
+【重要约束】只输出最终文章本身，不要输出任何思考过程、选题决策、新闻评估、计划说明、字数计算。读者看到的应该就是最终文章，不是你的草稿。
 
 【数据】
 {DATA}""",
