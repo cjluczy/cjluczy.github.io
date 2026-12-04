@@ -45,7 +45,12 @@ jobs:
             exit 0
           fi
           git commit -m "🤖 auto(daily): AI 日报 $(date '+%Y-%m-%d')"
-          git push -f origin source
+          # 先 rebase 拉取最新远程代码，再普通 push（避免 -f 强推覆盖用户手动提交）
+          git pull --rebase origin source || {
+            echo "::warning::rebase 失败，尝试 merge"
+            git pull --no-rebase origin source
+          }
+          git push origin source
 
   deploy:
     needs: generate
