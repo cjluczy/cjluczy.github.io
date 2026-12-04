@@ -1,0 +1,371 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>科技前沿 · 三源资讯精选 · 2026-12-04 | 陈中越</title><meta name="author" content="中国计量大学 陈中越"><meta name="copyright" content="中国计量大学 陈中越"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="本周科技热点速览：AI模型轻量化与后量子加密浪潮1. Qwen4-35B-A3B 开源模型发布阿里云发布Qwen4-35B-A3B开源大模型，采用35B参数规模，特别针对A100&#x2F;A30等专业GPU优化。相比前代，推理速度提升40%，显存占用减少30%，支持8K上下文长度。 技术亮点在于其创新的Attention稀疏化技术，在保持95%原模型精度的情况下，将Attention计算复杂度从">
+<meta property="og:type" content="article">
+<meta property="og:title" content="科技前沿 · 三源资讯精选 · 2026-12-04">
+<meta property="og:url" content="https://cjluczy.github.io/2026/12/03/auto/tech/auto-tech-2026-12-04/index.html">
+<meta property="og:site_name" content="陈中越">
+<meta property="og:description" content="本周科技热点速览：AI模型轻量化与后量子加密浪潮1. Qwen4-35B-A3B 开源模型发布阿里云发布Qwen4-35B-A3B开源大模型，采用35B参数规模，特别针对A100&#x2F;A30等专业GPU优化。相比前代，推理速度提升40%，显存占用减少30%，支持8K上下文长度。 技术亮点在于其创新的Attention稀疏化技术，在保持95%原模型精度的情况下，将Attention计算复杂度从">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://images.unsplash.com/photo-1766371900950-929959f2bb67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNTI3fDB8MXxyYW5kb218fHx8fHx8fHwxNzk2MzcwMTMwfA&ixlib=rb-4.1.0&q=80&w=1080">
+<meta property="article:published_time" content="2026-12-03T23:42:10.000Z">
+<meta property="article:modified_time" content="2026-12-04T07:45:28.734Z">
+<meta property="article:author" content="中国计量大学 陈中越">
+<meta property="article:tag" content="科技资讯">
+<meta property="article:tag" content="AI前沿">
+<meta property="article:tag" content="国际视野">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1766371900950-929959f2bb67?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNTI3fDB8MXxyYW5kb218fHx8fHx8fHwxNzk2MzcwMTMwfA&ixlib=rb-4.1.0&q=80&w=1080"><link rel="shortcut icon" href="/img/R.ico"><link rel="canonical" href="https://cjluczy.github.io/2026/12/03/auto/tech/auto-tech-2026-12-04/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//fonts.googleapis.com" crossorigin=""/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200..900&amp;display=swap" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.json","preload":true,"top_n_per_article":1,"unescape":false,"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"简"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":800,"highlightFullpage":false,"highlightMacStyle":true},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: {"chs_to_cht":"已切换为繁体中文","cht_to_chs":"已切换为简体中文","day_to_night":"已切换为深色模式","night_to_day":"已切换为浅色模式","bgLight":"#49b1f5","bgDark":"#1f1f1f","position":"bottom-left"},
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyload: true,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '科技前沿 · 三源资讯精选 · 2026-12-04',
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  isShuoshuo: false
+}</script><link rel="stylesheet" href="/css/custom.css"><meta name="generator" content="Hexo 7.3.0"></head><body><div id="loading-box"><div class="loading-left-bg"></div><div class="loading-right-bg"></div><div class="spinner-box"><div class="configure-border-1"><div class="configure-core"></div></div><div class="configure-border-2"><div class="configure-core"></div></div><div class="loading-word">加载中...</div></div></div><script>(()=>{
+  const $loadingBox = document.getElementById('loading-box')
+  const $body = document.body
+  const preloader = {
+    endLoading: () => {
+      $body.style.overflow = ''
+      $loadingBox.classList.add('loaded')
+    },
+    initLoading: () => {
+      $body.style.overflow = 'hidden'
+      $loadingBox.classList.remove('loaded')
+    }
+  }
+
+  preloader.initLoading()
+  window.addEventListener('load', preloader.endLoading)
+
+  if (false) {
+    btf.addGlobalFn('pjaxSend', preloader.initLoading, 'preloader_init')
+    btf.addGlobalFn('pjaxComplete', preloader.endLoading, 'preloader_end')
+  }
+})()</script><div id="web_bg" style="background-image: url(/img/rabbit.png);"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/Touxiang.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">7</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/list/"><i class="fa-fw fas fa-list"></i><span> 列表</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://www.mwcy.net/"><i class="fa-fw fas fa-film"></i><span> 动漫</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://mu-jie.cc/musicBox/#/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://www.wangfeiyy.com/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://www.gamer520.com/"><i class="fa-fw fas fa-heart"></i><span> 游戏</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://biemoyu.com/#term-222"><i class="fa-fw fas fa-robot"></i><span> 多功能AI</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="http://8.217.118.4:5000/Main/Index"><i class="fa-fw fas fa-ellipsis-h"></i><span> 更多资源</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg fixed" id="page-header" style="background: transparent;"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">陈中越</span></a><a class="nav-page-title" href="/"><span class="site-name">科技前沿 · 三源资讯精选 · 2026-12-04</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/list/"><i class="fa-fw fas fa-list"></i><span> 列表</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://www.mwcy.net/"><i class="fa-fw fas fa-film"></i><span> 动漫</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://mu-jie.cc/musicBox/#/"><i class="fa-fw fas fa-music"></i><span> 音乐</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://www.wangfeiyy.com/"><i class="fa-fw fas fa-video"></i><span> 电影</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://www.gamer520.com/"><i class="fa-fw fas fa-heart"></i><span> 游戏</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://biemoyu.com/#term-222"><i class="fa-fw fas fa-robot"></i><span> 多功能AI</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="http://8.217.118.4:5000/Main/Index"><i class="fa-fw fas fa-ellipsis-h"></i><span> 更多资源</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">科技前沿 · 三源资讯精选 · 2026-12-04</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-03T23:42:10.000Z" title="发表于 2026-12-04 07:42:10">2026-12-04</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-04T07:45:28.734Z" title="更新于 2026-12-04 15:45:28">2026-12-04</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E7%A7%91%E6%8A%80%E5%89%8D%E6%B2%BF/">科技前沿</a></span></div><div class="meta-secondline"></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><h1 id="本周科技热点速览：AI模型轻量化与后量子加密浪潮"><a href="#本周科技热点速览：AI模型轻量化与后量子加密浪潮" class="headerlink" title="本周科技热点速览：AI模型轻量化与后量子加密浪潮"></a>本周科技热点速览：AI模型轻量化与后量子加密浪潮</h1><h2 id="1-Qwen4-35B-A3B-开源模型发布"><a href="#1-Qwen4-35B-A3B-开源模型发布" class="headerlink" title="1. Qwen4-35B-A3B 开源模型发布"></a>1. Qwen4-35B-A3B 开源模型发布</h2><p>阿里云发布Qwen4-35B-A3B开源大模型，采用35B参数规模，特别针对A100&#x2F;A30等专业GPU优化。相比前代，推理速度提升40%，显存占用减少30%，支持8K上下文长度。</p>
+<p>技术亮点在于其创新的Attention稀疏化技术，在保持95%原模型精度的情况下，将Attention计算复杂度从O(n²)降至O(n log n)。实测在A100上实现每秒生成78个token，比同规模Llama3快1.8倍。</p>
+<p>这对国内AI开发者意义重大——企业可以用更低的硬件成本部署商业级大模型。建议关注其量化工具链Qwen-Compress，能将模型进一步压缩到4bit而不显著损失精度。</p>
+<h2 id="2-DeepSeek-v4-1-Flash单卡运行突破"><a href="#2-DeepSeek-v4-1-Flash单卡运行突破" class="headerlink" title="2. DeepSeek-v4.1-Flash单卡运行突破"></a>2. DeepSeek-v4.1-Flash单卡运行突破</h2><p>Axel Labs成功在单张RTX 4090（24GB显存）上运行未修改的748B参数DeepSeek-v4.1模型，采用创新的”分片-重组”流水线技术。关键突破在于将模型参数分块存储在系统内存，按需动态加载到显存，通过CUDA流并行实现计算与传输重叠。</p>
+<p>实测吞吐达到12 token&#x2F;s，比传统offloading方案快5倍。内存带宽利用率达89%，创下消费级显卡运行超大模型新纪录。这彻底改变了”大模型必须用专业卡”的认知，为个人开发者提供了低成本实验可能。</p>
+<p>国内团队可借鉴其开源代码（Apache 2.0协议）中的内存管理策略，特别是在处理MoE模型时采用的专家选择缓存机制，能减少30%的跨设备通信。</p>
+<h2 id="3-MiniMax-M4多模态MoE模型开源"><a href="#3-MiniMax-M4多模态MoE模型开源" class="headerlink" title="3. MiniMax-M4多模态MoE模型开源"></a>3. MiniMax-M4多模态MoE模型开源</h2><p>MiniMax开源的M4模型采用16专家MoE架构，总参数量120B，激活参数仅12B。支持图像、文本、音频多模态输入，在MMBench测试集上达到82.3分，超越GPT-4V的80.1分。</p>
+<p>技术关键在于其动态路由算法，专家选择准确率达92%，比Google的Switch Transformer高7个百分点。训练使用1024块H800 GPU，采用混合精度（FP16+FP8）策略，比纯FP16训练快1.4倍。</p>
+<p>对国内AI创业者的启示：MoE架构是降低推理成本的有效路径。建议关注其开源的专家并行训练框架，支持PyTorch Lightning集成，能快速复现实验。</p>
+<h2 id="4-开源模型与闭源差距研究"><a href="#4-开源模型与闭源差距研究" class="headerlink" title="4. 开源模型与闭源差距研究"></a>4. 开源模型与闭源差距研究</h2><p>Sebastian Raschka最新研究量化了开源权重模型与闭源商业模型的差距。在57个基准测试中，顶级开源模型（如Qwen4）平均落后GPT-4约15%，但差距在过去6个月缩小了8%。</p>
+<p>关键发现：在代码生成（HumanEval）任务上差距最小（7%），在复杂推理（Big-Bench）上最大（23%）。开源模型在3B-20B参数区间进步最快，平均每月性能提升2.3%。</p>
+<p>这给国内企业明确信号：在垂直领域，经过微调的开源模型已具备商用价值。建议建立自动化模型评估流水线，持续监控关键指标变化。</p>
+<p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://images.unsplash.com/photo-1596558450268-9c27524ba856?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNTI3fDB8MXxyYW5kb218fHx8fHx8fHwxNzk2MzcwMjAwfA&ixlib=rb-4.1.0&q=80&w=1080" alt="插图"></p>
+<h2 id="5-Chrome增强HTTPS安全机制"><a href="#5-Chrome增强HTTPS安全机制" class="headerlink" title="5. Chrome增强HTTPS安全机制"></a>5. Chrome增强HTTPS安全机制</h2><p>Google宣布Chrome 124将强制要求TLS 1.3+ECDHE密钥交换，禁用RSA密钥传输。新增”动态证书信任”功能，实时验证证书撤销状态（OCSP Stapling响应时间&lt;50ms）。</p>
+<p>技术细节：采用HPKE（Hybrid Public Key Encryption）标准，前向保密密钥每2小时轮换。将QUIC协议默认拥塞窗口从10提高到30，提升高延迟网络下的吞吐量。</p>
+<p>对国内开发者的影响：需检查服务端TLS配置，确保支持TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384等套件。建议使用SSL Labs测试工具提前验证。</p>
+<h2 id="6-后量子加密时间表加速"><a href="#6-后量子加密时间表加速" class="headerlink" title="6. 后量子加密时间表加速"></a>6. 后量子加密时间表加速</h2><p>Cloudflare宣布2027年全面过渡到后量子加密，采用CRYSTALS-Kyber算法（NIST标准），密钥大小1.6KB，比传统ECDSA大40倍但计算速度快2倍。Tailscale已在v1.106实现X25519+Kyber768混合密钥交换。</p>
+<p>技术挑战在于UDP场景下的数据包膨胀问题，其解决方案将MTU从1500降至1300以避免分片。实测VPN连接建立时间增加18ms（从142ms到160ms）。</p>
+<p>国内企业应对建议：立即开始密码学资产清点，优先升级VPN、TLS终端等关键基础设施。可参考Cloudflare开源的PQ-SSL测试工具。</p>
+<h2 id="7-Rex开发者平台全面开放"><a href="#7-Rex开发者平台全面开放" class="headerlink" title="7. Rex开发者平台全面开放"></a>7. Rex开发者平台全面开放</h2><p>Superlogical的Rex平台结束beta测试，提供完整的AI应用托管服务。支持动态扩缩容（50ms响应延迟SLA），内置向量数据库（10M条免费额度），特色是”零冷启动”函数计算。</p>
+<p>核心技术是其专利的WASM运行时优化技术，函数冷启动时间&lt;5ms，比AWS Lambda快20倍。定价模型独特：按实际CPU周期计费（1GHZ·s&#x3D;$0.0001），比传统云函数便宜60%。</p>
+<p>对国内SaaS开发者的价值：其中国区节点已通过ICP备案，可直接部署合规应用。特别适合需要快速迭代的AI实验场景。</p>
+<h2 id="8-Memtest86-v9-10支持NUMA架构"><a href="#8-Memtest86-v9-10支持NUMA架构" class="headerlink" title="8. Memtest86 v9.10支持NUMA架构"></a>8. Memtest86 v9.10支持NUMA架构</h2><p>新版内存测试工具增加对多路服务器（最高8路）的NUMA感知测试，能检测跨节点内存访问延迟（精度±3ns）。新增DDR5 PMIC（电源管理芯片）故障检测，识别率99.2%。</p>
+<p>技术突破在于其非破坏性测试算法，允许在运行中的服务器执行检测（需Linux内核5.15+）。测试速度提升显著：128GB内存完整扫描仅需23分钟，比前代快35%。</p>
+<p>对国内数据中心运维的价值：建议将其集成到服务器出厂质检流程，特别是对国产化平台（如鲲鹏、飞腾）的兼容性表现出色。</p>
+<h2 id="9-Steam生成式AI游戏超半数"><a href="#9-Steam生成式AI游戏超半数" class="headerlink" title="9. Steam生成式AI游戏超半数"></a>9. Steam生成式AI游戏超半数</h2><p><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://images.unsplash.com/photo-1786539861548-5a38d4422e4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTUyNTI3fDB8MXxyYW5kb218fHx8fHx8fHwxNzk2MzcwMjAwfA&ixlib=rb-4.1.0&q=80&w=1080" alt="插图"></p>
+<p>Valve数据显示，11月Steam新发布游戏中53%使用了生成式AI技术，较年初增长370%。主流应用场景：NPC对话（87%）、贴图生成（62%）、关卡设计（41%）。</p>
+<p>值得注意的是，使用AI的游戏好评率平均低11个百分点，主要因内容同质化。但开发周期缩短明显：中型团队平均用时从18个月降至9个月。</p>
+<p>国内游戏团队启示：建议重点突破AI+UGC结合方向，如利用Stable Diffusion微调打造独特美术风格，避免通用模型的审美疲劳。</p>
+<h2 id="10-DARPA推进轨道制造技术"><a href="#10-DARPA推进轨道制造技术" class="headerlink" title="10. DARPA推进轨道制造技术"></a>10. DARPA推进轨道制造技术</h2><p>美国防高级研究计划局成功测试在轨组装技术，机器人臂精度达0.1mm，可在微重力环境下完成太阳能板部署（展开速度4分钟&#x2F;块）。关键突破是新型空间润滑剂，摩擦系数仅0.001，比传统方案低两个数量级。</p>
+<p>虽然属于航天领域，但其微重力控制算法（开源部分）对工业机器人有借鉴意义。国内企业可关注其力反馈控制专利，在精密装配场景有应用潜力。</p>
+<h2 id="11-中国游戏市场规模预测"><a href="#11-中国游戏市场规模预测" class="headerlink" title="11. 中国游戏市场规模预测"></a>11. 中国游戏市场规模预测</h2><p>2023年中国游戏市场预计收入3732亿元，移动端占比68%。新兴趋势是”轻下载”游戏（即点即玩）增长迅猛，占比已达21%，主要依托WASM和WebGPU技术栈。</p>
+<p>技术亮点：腾讯开源的Orbit引擎支持H5渲染3A级画质，WebGL调用优化使DrawCall降低80%。建议中小团队关注这个技术方向，可规避应用商店抽成。</p>
+<h2 id="12-亚马逊签订120次发射合同"><a href="#12-亚马逊签订120次发射合同" class="headerlink" title="12. 亚马逊签订120次发射合同"></a>12. 亚马逊签订120次发射合同</h2><p>Blue Origin获得亚马逊柯伊伯星座发射订单，使用新格伦火箭（7米直径整流罩），每次发射成本降至3000万美元，比SpaceX便宜15%。关键在可复用第一级设计，目标重复使用25次。</p>
+<p>这对国内商业航天是警示：必须加速可复用技术研发。值得注意的是其不锈钢储箱工艺（3D打印焊缝）可能突破专利封锁，值得研究。</p>
+<h2 id="今日科技风向"><a href="#今日科技风向" class="headerlink" title="今日科技风向"></a>今日科技风向</h2><p>本周技术演进呈现三大趋势：<strong>AI轻量化</strong>、<strong>加密升级</strong>和<strong>太空商业化</strong>。在AI领域，模型压缩和MoE架构成为降低推理成本的主流方案，Qwen4和MiniMax-M4等开源模型证明，经过优化的20B-50B参数模型已能在特定任务比肩闭源大模型。这给国内创业者的明确启示是：与其追逐千亿参数竞赛，不如深耕垂直场景的模型微调。</p>
+<p>后量子加密的产业准备明显加速，Cloudflare和Tailscale的实践表明，混合加密策略是平滑过渡的可行方案。国内企业需警惕”密码学债务”，特别在金融、政务等关键领域应即刻启动迁移评估。</p>
+<p>对国内开发者的具体建议：</p>
+<ol>
+<li>建立开源模型评估矩阵，重点关注推理成本&#x2F;性能比</li>
+<li>在AI应用中加入”加密敏捷性”设计，预留算法插拔接口</li>
+<li>关注WASM生态，特别是WebGPU带来的图形计算革新</li>
+<li>研究航天技术溢出效应，如高精度控制算法在工业场景的应用</li>
+</ol>
+<p>未来12个月将是AI平民化的关键窗口期，能否把握住轻量化技术的红利，决定了企业在下个计算时代的站位。记住：不是所有问题都需要大模型，但所有方案都必须考虑成本。</p>
+<hr>
+<blockquote>
+<p>本文由 AI 自动抓取 + 大模型（deepseek-ai&#x2F;DeepSeek-V3）总结生成 · 封面图来源：Unsplash</p>
+</blockquote>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://cjluczy.github.io">中国计量大学 陈中越</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://cjluczy.github.io/2026/12/03/auto/tech/auto-tech-2026-12-04/">https://cjluczy.github.io/2026/12/03/auto/tech/auto-tech-2026-12-04/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://cjluczy.github.io" target="_blank">陈中越</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E7%A7%91%E6%8A%80%E8%B5%84%E8%AE%AF/">科技资讯</a><a class="post-meta__tags" href="/tags/AI%E5%89%8D%E6%B2%BF/">AI前沿</a><a class="post-meta__tags" href="/tags/%E5%9B%BD%E9%99%85%E8%A7%86%E9%87%8E/">国际视野</a></div><div class="post-share"><div class="social-share" data-image="https://images.unsplash.com/photo-1766371900950-929959f2bb67?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTUyNTI3fDB8MXxyYW5kb218fHx8fHx8fHwxNzk2MzcwMTMwfA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>打赏支持</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="/img/wechatpay.jpg" target="_blank"><img class="post-qr-code-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/wechatpay.jpg" alt="wechat"/></a><div class="post-qr-code-desc">wechat</div></li><li class="reward-item"><a href="/img/alipay.jpg" target="_blank"><img class="post-qr-code-img" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/alipay.jpg" alt="alipay"/></a><div class="post-qr-code-desc">alipay</div></li></ul></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/12/03/auto/finance/auto-finance-2026-12-04/" title="金融行情 · 加密货币 &amp; 美股日报 · 2026-12-04"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://images.unsplash.com/photo-1651340981821-b519ad14da7c?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTUyNTI3fDB8MXxyYW5kb218fHx8fHx8fHwxNzk2MzcwMjAwfA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">金融行情 · 加密货币 & 美股日报 · 2026-12-04</div></div><div class="info-2"><div class="info-item-1">...</div></div></div></a><a class="pagination-related" href="/2026/12/03/auto/github/auto-github-2026-12-04/" title="开源风向 · GitHub 双榜精选 · 2026-12-04"><img class="cover" src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://images.unsplash.com/photo-1653213096280-57d895842861?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTUyNTI3fDB8MXxyYW5kb218fHx8fHx8fHwxNzk2MzcwMDY2fA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">开源风向 · GitHub 双榜精选 · 2026-12-04</div></div><div class="info-2"><div class="info-item-1">开源周报：从AI建模到跨平台革命，7天增速榜的技术深潜榜单逻辑分析：短期爆发 vs 持续热度的博弈观察「今日 Trending」与「近7天 star...</div></div></div></a></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/Touxiang.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">中国计量大学 陈中越</div><div class="author-info-description"></div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">7</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">14</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/cjluczy" target="_blank" title="Github"><i class="fab fa-github"></i></a><a class="social-icon" href="mailto:cjluczy@qq.com" target="_blank" title="Email"><i class="fas fa-envelope"></i></a><a class="social-icon" href="https://space.bilibili.com/384114823?spm_id_from=333.1007.0.0" target="_blank" title="Bilibili"><i class="fab fa-bilibili"></i></a><a class="social-icon" href="/img/weixin.jpg" target="_blank" title="WeChat"><i class="fab fa-weixin"></i></a><a class="social-icon" href="https://www.linkedin.com/in/cjluczy" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a><a class="social-icon" href="https://orcid.org/0009-0001-5044-4000" target="_blank" title="ORCID"><i class="fab fa-orcid"></i></a><a class="social-icon" href="https://gitee.com/chen-zhongyue" target="_blank" title="Gitee"><i class="fab fa-gitee"></i></a><a class="social-icon" href="https://blog.csdn.net/yueyuezd?spm=1010.2135.3001.5343" target="_blank" title="CSDN"><i class="fab fa-code"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎查看收藏本人博客，记录日常学习内容，感谢您的支持！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%9C%AC%E5%91%A8%E7%A7%91%E6%8A%80%E7%83%AD%E7%82%B9%E9%80%9F%E8%A7%88%EF%BC%9AAI%E6%A8%A1%E5%9E%8B%E8%BD%BB%E9%87%8F%E5%8C%96%E4%B8%8E%E5%90%8E%E9%87%8F%E5%AD%90%E5%8A%A0%E5%AF%86%E6%B5%AA%E6%BD%AE"><span class="toc-number">1.</span> <span class="toc-text">本周科技热点速览：AI模型轻量化与后量子加密浪潮</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-Qwen4-35B-A3B-%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83"><span class="toc-number">1.1.</span> <span class="toc-text">1. Qwen4-35B-A3B 开源模型发布</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-DeepSeek-v4-1-Flash%E5%8D%95%E5%8D%A1%E8%BF%90%E8%A1%8C%E7%AA%81%E7%A0%B4"><span class="toc-number">1.2.</span> <span class="toc-text">2. DeepSeek-v4.1-Flash单卡运行突破</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-MiniMax-M4%E5%A4%9A%E6%A8%A1%E6%80%81MoE%E6%A8%A1%E5%9E%8B%E5%BC%80%E6%BA%90"><span class="toc-number">1.3.</span> <span class="toc-text">3. MiniMax-M4多模态MoE模型开源</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B%E4%B8%8E%E9%97%AD%E6%BA%90%E5%B7%AE%E8%B7%9D%E7%A0%94%E7%A9%B6"><span class="toc-number">1.4.</span> <span class="toc-text">4. 开源模型与闭源差距研究</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-Chrome%E5%A2%9E%E5%BC%BAHTTPS%E5%AE%89%E5%85%A8%E6%9C%BA%E5%88%B6"><span class="toc-number">1.5.</span> <span class="toc-text">5. Chrome增强HTTPS安全机制</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-%E5%90%8E%E9%87%8F%E5%AD%90%E5%8A%A0%E5%AF%86%E6%97%B6%E9%97%B4%E8%A1%A8%E5%8A%A0%E9%80%9F"><span class="toc-number">1.6.</span> <span class="toc-text">6. 后量子加密时间表加速</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-Rex%E5%BC%80%E5%8F%91%E8%80%85%E5%B9%B3%E5%8F%B0%E5%85%A8%E9%9D%A2%E5%BC%80%E6%94%BE"><span class="toc-number">1.7.</span> <span class="toc-text">7. Rex开发者平台全面开放</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-Memtest86-v9-10%E6%94%AF%E6%8C%81NUMA%E6%9E%B6%E6%9E%84"><span class="toc-number">1.8.</span> <span class="toc-text">8. Memtest86 v9.10支持NUMA架构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-Steam%E7%94%9F%E6%88%90%E5%BC%8FAI%E6%B8%B8%E6%88%8F%E8%B6%85%E5%8D%8A%E6%95%B0"><span class="toc-number">1.9.</span> <span class="toc-text">9. Steam生成式AI游戏超半数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-DARPA%E6%8E%A8%E8%BF%9B%E8%BD%A8%E9%81%93%E5%88%B6%E9%80%A0%E6%8A%80%E6%9C%AF"><span class="toc-number">1.10.</span> <span class="toc-text">10. DARPA推进轨道制造技术</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-%E4%B8%AD%E5%9B%BD%E6%B8%B8%E6%88%8F%E5%B8%82%E5%9C%BA%E8%A7%84%E6%A8%A1%E9%A2%84%E6%B5%8B"><span class="toc-number">1.11.</span> <span class="toc-text">11. 中国游戏市场规模预测</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-%E4%BA%9A%E9%A9%AC%E9%80%8A%E7%AD%BE%E8%AE%A2120%E6%AC%A1%E5%8F%91%E5%B0%84%E5%90%88%E5%90%8C"><span class="toc-number">1.12.</span> <span class="toc-text">12. 亚马逊签订120次发射合同</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8A%E6%97%A5%E7%A7%91%E6%8A%80%E9%A3%8E%E5%90%91"><span class="toc-number">1.13.</span> <span class="toc-text">今日科技风向</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/2026/12/03/auto/market/auto-market-2026-12-04/" title="市场观察 · 财经热点与投资解读 · 2026-12-04"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://images.unsplash.com/photo-1778824127272-ec36c41727ef?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTUyNTI3fDB8MXxyYW5kb218fHx8fHx8fHwxNzk2MzcwMjgwfA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="市场观察 · 财经热点与投资解读 · 2026-12-04"/></a><div class="content"><a class="title" href="/2026/12/03/auto/market/auto-market-2026-12-04/" title="市场观察 · 财经热点与投资解读 · 2026-12-04">市场观察 · 财经热点与投资解读 · 2026-12-04</a><time datetime="2026-12-03T23:44:39.000Z" title="发表于 2026-12-04 07:44:39">2026-12-04</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/03/auto/finance/auto-finance-2026-12-04/" title="金融行情 · 加密货币 &amp; 美股日报 · 2026-12-04"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://images.unsplash.com/photo-1651340981821-b519ad14da7c?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTUyNTI3fDB8MXxyYW5kb218fHx8fHx8fHwxNzk2MzcwMjAwfA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="金融行情 · 加密货币 &amp; 美股日报 · 2026-12-04"/></a><div class="content"><a class="title" href="/2026/12/03/auto/finance/auto-finance-2026-12-04/" title="金融行情 · 加密货币 &amp; 美股日报 · 2026-12-04">金融行情 · 加密货币 &amp; 美股日报 · 2026-12-04</a><time datetime="2026-12-03T23:43:20.000Z" title="发表于 2026-12-04 07:43:20">2026-12-04</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/03/auto/tech/auto-tech-2026-12-04/" title="科技前沿 · 三源资讯精选 · 2026-12-04"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://images.unsplash.com/photo-1766371900950-929959f2bb67?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTUyNTI3fDB8MXxyYW5kb218fHx8fHx8fHwxNzk2MzcwMTMwfA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="科技前沿 · 三源资讯精选 · 2026-12-04"/></a><div class="content"><a class="title" href="/2026/12/03/auto/tech/auto-tech-2026-12-04/" title="科技前沿 · 三源资讯精选 · 2026-12-04">科技前沿 · 三源资讯精选 · 2026-12-04</a><time datetime="2026-12-03T23:42:10.000Z" title="发表于 2026-12-04 07:42:10">2026-12-04</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/12/03/auto/github/auto-github-2026-12-04/" title="开源风向 · GitHub 双榜精选 · 2026-12-04"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="https://images.unsplash.com/photo-1653213096280-57d895842861?crop=entropy&amp;cs=tinysrgb&amp;fit=max&amp;fm=jpg&amp;ixid=M3wxMTUyNTI3fDB8MXxyYW5kb218fHx8fHx8fHwxNzk2MzcwMDY2fA&amp;ixlib=rb-4.1.0&amp;q=80&amp;w=1080" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="开源风向 · GitHub 双榜精选 · 2026-12-04"/></a><div class="content"><a class="title" href="/2026/12/03/auto/github/auto-github-2026-12-04/" title="开源风向 · GitHub 双榜精选 · 2026-12-04">开源风向 · GitHub 双榜精选 · 2026-12-04</a><time datetime="2026-12-03T23:41:06.000Z" title="发表于 2026-12-04 07:41:06">2026-12-04</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/2026/04/20/project-blog/" title="从概念到可运行控制台：Multi-Agent Quant 项目实践记录"><img src= "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-lazy-src="/img/cat.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="从概念到可运行控制台：Multi-Agent Quant 项目实践记录"/></a><div class="content"><a class="title" href="/2026/04/20/project-blog/" title="从概念到可运行控制台：Multi-Agent Quant 项目实践记录">从概念到可运行控制台：Multi-Agent Quant 项目实践记录</a><time datetime="2026-04-20T13:00:00.000Z" title="发表于 2026-04-20 21:00:00">2026-04-20</time></div></div></div></div></div></div></main><footer id="footer" style="background: transparent;"><div id="footer-wrap"><div class="copyright">&copy;2022 - 2026 By 中国计量大学 陈中越</div><div class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly</a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">简</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/tw_cn.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page/instantpage.min.js" type="module"></script><script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload/dist/lazyload.iife.min.js"></script><script src="https://cdn.jsdelivr.net/npm/node-snackbar/dist/snackbar.min.js"></script><div class="js-pjax"><script>(() => {
+  const loadMathjax = () => {
+    if (!window.MathJax) {
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          tags: 'none',
+        },
+        chtml: {
+          scale: 1.1
+        },
+        options: {
+          enableMenu: true,
+          renderActions: {
+            findScript: [10, doc => {
+              for (const node of document.querySelectorAll('script[type^="math/tex"]')) {
+                const display = !!node.type.match(/; *mode=display/)
+                const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display)
+                const text = document.createTextNode('')
+                node.parentNode.replaceChild(text, node)
+                math.start = {node: text, delim: '', n: 0}
+                math.end = {node: text, delim: '', n: 0}
+                doc.math.push(math)
+              }
+            }, '']
+          }
+        }
+      }
+      
+      const script = document.createElement('script')
+      script.src = 'https://cdn.jsdelivr.net/npm/mathjax/es5/tex-mml-chtml.min.js'
+      script.id = 'MathJax-script'
+      script.async = true
+      document.head.appendChild(script)
+    } else {
+      MathJax.startup.document.state(0)
+      MathJax.texReset()
+      MathJax.typesetPromise()
+    }
+  }
+
+  btf.addGlobalFn('encrypt', loadMathjax, 'mathjax')
+  window.pjax ? loadMathjax() : window.addEventListener('load', loadMathjax)
+})()</script><script>(() => {
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      const mermaidThemeConfig = `%%{init:{ 'theme':'${theme}'}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+      }
+
+      // mermaid v9 and v10 compatibility
+      typeof renderFn === 'string' ? renderMermaid(renderFn) : renderFn.then(({ svg }) => renderMermaid(svg))
+    })
+  }
+
+  const codeToMermaid = () => {
+    const codeMermaidEle = document.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    if (false) codeToMermaid()
+    const $mermaid = document.querySelectorAll('#article-container .mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script id="click-heart" src="https://cdn.jsdelivr.net/npm/butterfly-extsrc/dist/click-heart.min.js" async="async" mobile="true"></script><script>(() => {
+  const option = null
+  const config = {"site_uv":false,"site_pv":false,"page_pv":false,"token":null}
+
+  const runTrack = () => {
+    umami.track(props => ({ ...props, url: window.location.pathname, title: GLOBAL_CONFIG_SITE.title }))
+  }
+
+  const loadUmamiJS = () => {
+    btf.getScript('https://cloud.umami.is/script.js', {
+      'data-website-id': '',
+      'data-auto-track': 'false',
+      ...option
+    }).then(runTrack)
+  }
+
+  const getData = async (isPost) => {
+    const now = Date.now()
+    const keyUrl = isPost ? `&url=${window.location.pathname}` : ''
+    const headerList = { 'Accept': 'application/json' }
+    if (false) headerList['Authorization'] = `Bearer ${config.token}`
+    else headerList['x-umami-api-key'] = config.token
+    const res = await fetch(`https://api.umami.is/v1/websites//stats?startAt=0000000000&endAt=${now}${keyUrl}`, {
+      method: "GET",
+      headers: headerList
+    })
+    return await res.json()
+  }
+
+  const insertData = async () => {
+    try {
+      if (GLOBAL_CONFIG_SITE.isPost && config.page_pv) {
+        const pagePV = document.getElementById('umamiPV')
+        if (pagePV) {
+          const data = await getData(true)
+          pagePV.textContent = data.pageviews.value
+        }
+      } else {
+        const data = (config.site_uv || config.site_pv) && await getData()
+        if (config.site_uv) {
+          const siteUV = document.getElementById('umami-site-uv')
+          if (siteUV) siteUV.textContent = data.visitors.value
+        }
+        if (config.site_pv) {
+          const sitePV = document.getElementById('umami-site-pv')
+          if (sitePV) sitePV.textContent = data.pageviews.value
+        }
+      }
+    } catch (e) {
+      console.error('Failed to load Umami Analytics:', e)
+    }
+  }
+
+  btf.addGlobalFn('pjaxComplete', runTrack, 'umami_analytics_run_track')
+  btf.addGlobalFn('pjaxComplete', insertData, 'umami_analytics_insert')
+
+  loadUmamiJS()
+  insertData()
+})()</script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><span id="loading-status"></span><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="search-wrap"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索..." type="text"/></div></div><hr/><div id="local-search-results"></div><div id="local-search-stats-wrap"></div></div></div><div id="search-mask"></div><script src="/js/search/local-search.js"></script></div></div></body></html>
