@@ -60,7 +60,7 @@ def safe_json(text, default=None):
 def is_data_valid(raw_data):
     if raw_data is None:
         return False
-    if isinstance(raw_data, (list, dict, str)):
+    if isinstance(raw_data, (list, str)):
         if not raw_data:
             return False
     if isinstance(raw_data, list) and len(raw_data) == 1:
@@ -68,11 +68,18 @@ def is_data_valid(raw_data):
         if isinstance(item, dict) and "error" in item:
             return False
     if isinstance(raw_data, dict):
+        # 如果是多源 dict，只要有至少一个数据源有效就算有效
+        has_valid = False
         for v in raw_data.values():
-            if isinstance(v, list) and len(v) == 1:
-                item = v[0]
-                if isinstance(item, dict) and "error" in item:
-                    return False
+            if isinstance(v, list) and v:
+                if len(v) == 1 and isinstance(v[0], dict) and "error" in v[0]:
+                    continue
+                has_valid = True
+                break
+            elif isinstance(v, dict) and v and "error" not in v:
+                has_valid = True
+                break
+        return has_valid
     return True
 
 
@@ -279,55 +286,13 @@ def fetch_fear_greed():
         return {"error": str(e)}
 
 
-# ---------- 模块 4：财经热点（东方财富主源 + 金十备源）----------
-def fetch_finance_news():
+# ---------- 模块 4：财经热点（海外稳定 RSS 源）----------
+def fetch_bbc_business():
+    """BBC Business RSS（海外稳定）"""
     try:
-        url = ("https://np-listapi.eastmoney.com/comm/web/getNewsByColumns"
-               "?client=web&biz=web_news_col&column=350&order=1"
-               "&needInteractData=0&page_index=1&page_size=15")
-        data = safe_json(http_get(url, timeout=15))
-        inner = data.get("data") or {}
-        news_list = inner.get("list") or []
-        if not news_list:
-            return [{"error": "东方财富返回空 list"}]
-        items = []
-        for news in news_list[:10]:
-            news = news or {}
-            items.append({
-                "title": news.get("title", ""),
-                "url": news.get("url_w") or news.get("url", ""),
-                "summary": (news.get("summary") or "")[:200],
-                "time": news.get("showtime", ""),
-            })
-        return items
-    except Exception as e:
-        return [{"error": f"东方财富抓取失败: {e}"}]
-
-
-def fetch_jin10_rss():
-    try:
-        xml_text = http_get("https://rss.jin10.com/", timeout=15)
+        xml_text = http_get("https://feeds.bbci.co.uk/news/business/rss.xml", timeout=15)
         if not xml_text:
-            return [{"error": "金十 RSS 空"}]
-        root = ET.fromstring(xml_text)
-        items = []
-        for item in root.iter("item"):
-            title = item.findtext("title", "")
-            link = item.findtext("link", "")
-            items.append({"title": title, "url": link, "source": "jin10"})
-            if len(items) >= 10:
-                break
-        return items
-    except Exception as e:
-        return [{"error": f"金十 RSS 抓取失败: {e}"}]
-
-
-def fetch_reuters_chinese():
-    """路透中文网财经 RSS（海外稳定可访问）"""
-    try:
-        xml_text = http_get("https://feed.read01.com/reuters/cnFinance.xml", timeout=15)
-        if not xml_text:
-            return [{"error": "路透中文 RSS 空"}]
+            return [{"error": "BBC Business RSS 空"}]
         root = ET.fromstring(xml_text)
         items = []
         for item in root.iter("item"):
@@ -335,12 +300,54 @@ def fetch_reuters_chinese():
             link = item.findtext("link", "")
             desc = item.findtext("description", "")
             desc = re.sub(r"<[^>]+>", "", desc)[:200]
-            items.append({"title": title, "url": link, "summary": desc, "source": "reuters_cn"})
+            items.append({"title": title, "url": link, "summary": desc, "source": "BBC Business"})
             if len(items) >= 10:
                 break
         return items
     except Exception as e:
-        return [{"error": f"路透中文 RSS 抓取失败: {e}"}]
+        return [{"error": f"BBC Business 抓取失败: {e}"}]
+
+
+def fetch_reuters_business():
+    """Reuters Business RSS（海外稳定）"""
+    try:
+        xml_text = http_get("https://feeds.reuters.com/reuters/businessNews", timeout=15)
+        if not xml_text:
+            return [{"error": "Reuters Business RSS 空"}]
+        root = ET.fromstring(xml_text)
+        items = []
+        for item in root.iter("item"):
+            title = item.findtext("title", "")
+            link = item.findtext("link", "")
+            desc = item.findtext("description", "")
+            desc = re.sub(r"<[^>]+>", "", desc)[:200]
+            items.append({"title": title, "url": link, "summary": desc, "source": "Reuters"})
+            if len(items) >= 10:
+                break
+        return items
+    except Exception as e:
+        return [{"error": f"Reuters Business 抓取失败: {e}"}]
+
+
+def fetch_cnbc():
+    """CNBC Top News RSS（海外稳定）"""
+    try:
+        xml_text = http_get("https://www.cnbc.com/id/100003114/device/rss/rss.html", timeout=15)
+        if not xml_text:
+            return [{"error": "CNBC RSS 空"}]
+        root = ET.fromstring(xml_text)
+        items = []
+        for item in root.iter("item"):
+            title = item.findtext("title", "")
+            link = item.findtext("link", "")
+            desc = item.findtext("description", "")
+            desc = re.sub(r"<[^>]+>", "", desc)[:200]
+            items.append({"title": title, "url": link, "summary": desc, "source": "CNBC"})
+            if len(items) >= 10:
+                break
+        return items
+    except Exception as e:
+        return [{"error": f"CNBC 抓取失败: {e}"}]
 
 
 # ---------- 大模型调用 ----------
@@ -461,9 +468,9 @@ def build_all():
     crypto = fetch_crypto()
     stocks = fetch_us_stocks()
     fear_greed = fetch_fear_greed()
-    finance_news = fetch_finance_news()
-    jin10 = fetch_jin10_rss()
-    reuters_cn = fetch_reuters_chinese()
+    bbc_biz = fetch_bbc_business()
+    reuters_biz = fetch_reuters_business()
+    cnbc = fetch_cnbc()
 
     today = datetime.date.today().strftime("%Y-%m-%d")
 
@@ -538,16 +545,16 @@ def build_all():
 {DATA}""",
     )
 
-    # Market 篇：东方财富 → 金十 → 路透中文（三级降级）
-    if is_data_valid(finance_news):
-        market_data = finance_news
-        market_data_label = "东方财富"
-    elif is_data_valid(jin10):
-        market_data = jin10
-        market_data_label = "金十数据(备源)"
+    # Market 篇：BBC → Reuters → CNBC（三级降级，全部海外稳定）
+    if is_data_valid(bbc_biz):
+        market_data = bbc_biz
+        market_data_label = "BBC Business"
+    elif is_data_valid(reuters_biz):
+        market_data = reuters_biz
+        market_data_label = "Reuters Business"
     else:
-        market_data = reuters_cn
-        market_data_label = "路透中文(兜底)"
+        market_data = cnbc
+        market_data_label = "CNBC(兜底)"
     print(f"\n  ℹ️  Market 篇使用数据源：{market_data_label}")
     generate_one(
         "market",
