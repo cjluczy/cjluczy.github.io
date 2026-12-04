@@ -1,0 +1,79 @@
+name: Auto Weekly Blog
+
+on:
+  # 每周一早上 8 点（北京时间）= 周一 UTC 0 点
+  schedule:
+    - cron: '0 0 * * 1'
+  # 手动触发
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.HEXO_SECRET }}
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate weekly article
+        env:
+          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
+          OUTPUT_DIR: source/_posts/auto
+        run: python scripts/ai_blog.py weekly
+
+      - name: Commit & push
+        run: |
+          git config user.name "AI-Bot"
+          git config user.email "ai-bot@users.noreply.github.com"
+          git add source/_posts/auto/
+          if git diff --staged --quiet; then
+            echo "No new article, skip commit"
+            exit 0
+          fi
+          git commit -m "🤖 auto(weekly): AI 周报 $(date '+%Y-%m-%d')"
+          git push
+
+  deploy:
+    needs: generate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.HEXO_SECRET }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install Dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Hexo CLI
+        run: npm install -g hexo-cli
+
+      - name: Build
+        run: |
+          hexo clean
+          hexo generate
+          touch public/.nojekyll
+
+      - name: Deploy
+        env:
+          HEXO_SECRET: ${{ secrets.HEXO_SECRET }}
+        run: |
+          cd public
+          git init
+          git config user.name "AI-Bot"
+          git config user.email "ai-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "🚀 weekly deploy: $(date '+%Y-%m-%d %H:%M:%S')"
+          git push -f https://x-access-token:${HEXO_SECRET}@github.com/cjluczy/cjluczy.github.io.git master
