@@ -35,7 +35,9 @@ jobs:
         run: |
           git config user.name "AI-Bot"
           git config user.email "ai-bot@users.noreply.github.com"
-          git checkout -b source
+          if [ "$(git rev-parse --abbrev-ref HEAD)" != "source" ]; then
+            git checkout -B source
+          fi
           git add source/_posts/auto/
           if git diff --staged --quiet; then
             echo "No new article, skip commit"
@@ -43,7 +45,6 @@ jobs:
           fi
           git commit -m "🤖 auto(weekly): AI 周报 $(date '+%Y-%m-%d')"
           git push -f origin source
-          git checkout master
 
   deploy:
     needs: generate

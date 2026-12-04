@@ -35,7 +35,10 @@ jobs:
         run: |
           git config user.name "AI-Bot"
           git config user.email "ai-bot@users.noreply.github.com"
-          git checkout -b source
+          # 幂等：如果当前已经在 source 分支就不重复创建
+          if [ "$(git rev-parse --abbrev-ref HEAD)" != "source" ]; then
+            git checkout -B source
+          fi
           git add source/_posts/auto/
           if git diff --staged --quiet; then
             echo "No new article, skip commit"
@@ -43,8 +46,6 @@ jobs:
           fi
           git commit -m "🤖 auto(daily): AI 日报 $(date '+%Y-%m-%d')"
           git push -f origin source
-          # 切回 master 分支（保留原有的静态文件结构）
-          git checkout master
 
   deploy:
     needs: generate
