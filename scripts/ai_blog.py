@@ -380,7 +380,25 @@ def clean_llm_output(content):
     if not content:
         return content
 
-    # 泄漏关键词：开头出现这些说明模型在写草稿
+    # 1. 首先剥离 <think>...</think> 块（DeepSeek 等模型常见的思考泄漏）
+    content = re.sub(r'<think>[\s\S]*?</think>', '', content)
+    # 有些模型只用 <think> 开头标签，没有闭合
+    content = re.sub(r'<think>[\s\S]*$', '', content)
+
+    # 2. 去掉外层 ```markdown ... ``` 代码块包裹（无论是否还有其他内容在前）
+    content = content.strip()
+    if content.startswith("```"):
+        lines = content.split("\n")
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        content = "\n".join(lines).strip()
+    # 截断后末尾可能残留 ``` 标记，去掉
+    if content.endswith("```"):
+        content = content[:-3].strip()
+
+    # 3. 泄漏关键词兜底检测：开头出现这些说明模型在写草稿
     leak_markers = [
         "首先，用户要求", "让我列出", "我需要选", "我需要确保",
         "嗯，用户要求", "用户要求我", "用户给出了", "市场总览部分",
@@ -392,7 +410,6 @@ def clean_llm_output(content):
         "现在，写分析时", "现在，选定的新闻",
     ]
 
-    # 检查开头 500 字符内是否有泄漏关键词
     head = content[:500]
     has_leak = any(m in head for m in leak_markers)
 
@@ -402,22 +419,18 @@ def clean_llm_output(content):
         for i, line in enumerate(lines):
             stripped = line.strip()
             if stripped.startswith("# ") and not stripped.startswith("## "):
-                # 从这个标题开始保留
                 content = "\n".join(lines[i:]).strip()
                 break
 
-    # 去掉外层 ```markdown ... ``` 代码块包裹
+    # 4. 再检查一次代码块残留（可能在截断后暴露出来）
     content = content.strip()
     if content.startswith("```"):
-        # 去掉第一行 ```markdown
         lines = content.split("\n")
         if lines and lines[0].startswith("```"):
             lines = lines[1:]
-        # 去掉末尾 ```
         if lines and lines[-1].strip() == "```":
             lines = lines[:-1]
         content = "\n".join(lines).strip()
-    # 截断后末尾可能残留 ``` 标记，去掉
     if content.endswith("```"):
         content = content[:-3].strip()
 
