@@ -365,7 +365,7 @@ def fetch_cnbc():
 
 
 # ---------- 大模型调用 ----------
-def call_siliconflow(messages, temperature=0.4, max_tokens=6000):
+def call_siliconflow(messages, temperature=0.4, max_tokens=6000, max_retries=3):
     if not SILICONFLOW_API_KEY:
         raise RuntimeError("SILICONFLOW_API_KEY 未配置")
     payload = {
@@ -382,10 +382,20 @@ def call_siliconflow(messages, temperature=0.4, max_tokens=6000):
             "Authorization": f"Bearer {SILICONFLOW_API_KEY}",
         },
     )
-    with urllib.request.urlopen(req, timeout=180) as resp:
-        result = json.loads(resp.read().decode("utf-8"))
-    content = result["choices"][0]["message"]["content"]
-    return clean_llm_output(content)
+    last_err = None
+    for attempt in range(max_retries):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                result = json.loads(resp.read().decode("utf-8"))
+            content = result["choices"][0]["message"]["content"]
+            return clean_llm_output(content)
+        except Exception as e:
+            last_err = e
+            wait = 5 * (attempt + 1)
+            print(f"  [WARN] SiliconFlow 调用失败 (尝试 {attempt+1}/{max_retries}): {e}")
+            print(f"  [WARN] {wait} 秒后重试...")
+            import time; time.sleep(wait)
+    raise last_err
 
 
 # ---------- LLM 输出清洗（兜底：去掉思考过程泄漏）----------
@@ -498,10 +508,14 @@ def generate_one(module_name, raw_data, title, category, tags, cover_query,
         "{DATA}", json.dumps(raw_data, ensure_ascii=False, indent=2)
     )
 
-    content = call_siliconflow([
-        {"role": "system", "content": system_prompt},
-        {"role": "user", "content": user_prompt_final},
-    ])
+    try:
+        content = call_siliconflow([
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt_final},
+        ])
+    except Exception as e:
+        print(f"  ⚠️  模块 [{module_name}] LLM 调用失败，跳过该模块: {e}")
+        return None
 
     content = insert_inline_images(content, inline_queries)
 
