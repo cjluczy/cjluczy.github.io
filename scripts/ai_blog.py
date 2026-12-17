@@ -381,6 +381,7 @@ def call_ollama(messages, temperature=0.4, max_tokens=8000, max_retries=2):
         "temperature": temperature,
         "max_tokens": max_tokens,
         "stream": False,
+        "keep_alive": 0,
         "options": {
             "num_ctx": 16384,
         },
