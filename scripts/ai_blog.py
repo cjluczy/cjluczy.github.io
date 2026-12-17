@@ -21,6 +21,14 @@ import re
 import xml.etree.ElementTree as ET
 
 # ---------- 配置 ----------
+# LLM 后端选择：USE_LOCAL_LLM=1 走本地 Ollama，否则走 SiliconFlow
+USE_LOCAL_LLM = os.environ.get("USE_LOCAL_LLM", "1") == "1"
+
+# 本地 Ollama
+OLLAMA_BASE = os.environ.get("OLLAMA_BASE", "http://localhost:11434")
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:8b")
+
+# 云端 SiliconFlow（兜底用）
 SILICONFLOW_API_KEY = os.environ.get("SILICONFLOW_API_KEY", "")
 SILICONFLOW_BASE = "https://api.siliconflow.cn/v1"
 MODEL = os.environ.get("SILICONFLOW_MODEL", "deepseek-ai/DeepSeek-V3")
@@ -365,7 +373,37 @@ def fetch_cnbc():
 
 
 # ---------- 大模型调用 ----------
+def call_ollama(messages, temperature=0.4, max_tokens=6000, max_retries=2):
+    """调用本地 Ollama（OpenAI 兼容接口）"""
+    payload = {
+        "model": OLLAMA_MODEL,
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+        "stream": False,
+    }
+    req = urllib.request.Request(
+        f"{OLLAMA_BASE}/v1/chat/completions",
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+    )
+    last_err = None
+    for attempt in range(max_retries):
+        try:
+            with urllib.request.urlopen(req, timeout=300) as resp:
+                result = json.loads(resp.read().decode("utf-8"))
+            content = result["choices"][0]["message"]["content"]
+            return clean_llm_output(content)
+        except Exception as e:
+            last_err = e
+            wait = 3 * (attempt + 1)
+            print(f"  [WARN] Ollama 调用失败 (尝试 {attempt+1}/{max_retries}): {e}")
+            import time; time.sleep(wait)
+    raise last_err
+
+
 def call_siliconflow(messages, temperature=0.4, max_tokens=6000, max_retries=3):
+    """调用云端 SiliconFlow（兜底用）"""
     if not SILICONFLOW_API_KEY:
         raise RuntimeError("SILICONFLOW_API_KEY 未配置")
     payload = {
@@ -396,6 +434,17 @@ def call_siliconflow(messages, temperature=0.4, max_tokens=6000, max_retries=3):
             print(f"  [WARN] {wait} 秒后重试...")
             import time; time.sleep(wait)
     raise last_err
+
+
+def call_llm(messages, temperature=0.4, max_tokens=6000):
+    """统一入口：优先本地 Ollama，失败则 fallback 到 SiliconFlow"""
+    if USE_LOCAL_LLM:
+        try:
+            print(f"  [INFO] 使用本地模型: {OLLAMA_MODEL}")
+            return call_ollama(messages, temperature, max_tokens)
+        except Exception as local_err:
+            print(f"  [WARN] 本地模型失败，尝试云端兜底: {local_err}")
+    return call_siliconflow(messages, temperature, max_tokens)
 
 
 # ---------- LLM 输出清洗（兜底：去掉思考过程泄漏）----------
@@ -509,7 +558,7 @@ def generate_one(module_name, raw_data, title, category, tags, cover_query,
     )
 
     try:
-        content = call_siliconflow([
+        content = call_llm([
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt_final},
         ])
