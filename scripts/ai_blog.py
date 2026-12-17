@@ -372,6 +372,122 @@ def fetch_cnbc():
         return [{"error": f"CNBC 抓取失败: {e}"}]
 
 
+# ---------- 模块 5：需求雷达（B站 + V2EX + 少数派）----------
+BROWSER_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+
+def fetch_bilibili_trending(limit=15):
+    """B站热搜关键词（用浏览器 UA，否则 AI-Bot UA 会被重置连接）"""
+    try:
+        data = safe_json(http_get(
+            f"https://api.bilibili.com/x/web-interface/search/square?limit={limit}",
+            headers={"User-Agent": BROWSER_UA},
+            timeout=15,
+        ))
+        if data.get("code") != 0:
+            return [{"error": f"B站热搜 code={data.get('code')}"}]
+        items = ((data.get("data") or {}).get("trending") or {}).get("list") or []
+        results = []
+        for it in items[:limit]:
+            results.append({
+                "keyword": it.get("keyword") or "",
+                "heat": it.get("show_name") or it.get("heat") or 0,
+                "source": "B站热搜",
+            })
+        return results
+    except Exception as e:
+        return [{"error": str(e)}]
+
+
+def fetch_bilibili_popular(limit=10):
+    """B站热门视频（作为热搜的补充，含播放量/评论数）"""
+    import time
+    last_err = None
+    for attempt in range(3):
+        try:
+            data = safe_json(http_get(
+                f"https://api.bilibili.com/x/web-interface/popular?ps={limit}",
+                headers={"User-Agent": BROWSER_UA},
+                timeout=15,
+            ))
+            if data.get("code") != 0:
+                last_err = f"B站热门 code={data.get('code')}"
+                time.sleep(2 * (attempt + 1))
+                continue
+            items = (data.get("data") or {}).get("list") or []
+            if not items:
+                last_err = "B站热门返回空列表"
+                time.sleep(2 * (attempt + 1))
+                continue
+            results = []
+            for v in items[:limit]:
+                stat = v.get("stat") or {}
+                results.append({
+                    "title": v.get("title") or "",
+                    "desc": (v.get("desc") or "")[:200],
+                    "play": stat.get("view", 0),
+                    "replies": stat.get("reply", 0),
+                    "url": f"https://www.bilibili.com/video/{v.get('bvid', '')}",
+                    "source": "B站热门视频",
+                })
+            return results
+        except Exception as e:
+            last_err = str(e)
+            time.sleep(2 * (attempt + 1))
+    return [{"error": f"B站热门 3次重试均失败: {last_err}"}]
+
+
+def fetch_v2ex_hot(limit=10):
+    """V2EX 热议话题（开发者吐槽/求助/需求集中地）"""
+    try:
+        items = safe_json(http_get(
+            "https://www.v2ex.com/api/topics/hot.json",
+            headers={"User-Agent": BROWSER_UA},
+            timeout=15,
+        ))
+        if not isinstance(items, list):
+            return [{"error": f"V2EX 返回非 list: {str(items)[:100]}"}]
+        results = []
+        for it in items[:limit]:
+            node = it.get("node") or {}
+            results.append({
+                "title": it.get("title") or "",
+                "replies": it.get("replies", 0),
+                "node": node.get("title") or node.get("name") or "",
+                "url": it.get("url") or "",
+                "created": it.get("created") or 0,
+                "source": "V2EX热议",
+            })
+        return results
+    except Exception as e:
+        return [{"error": str(e)}]
+
+
+def fetch_sspai_hot(limit=10):
+    """少数派热榜（工具/效率向，用户对工具有明确付费意愿）"""
+    try:
+        data = safe_json(http_get(
+            "https://sspai.com/api/v1/article/hot/page/get?limit=10&offset=0",
+            headers={"User-Agent": BROWSER_UA},
+            timeout=15,
+        ))
+        if data.get("error") != 0:
+            return [{"error": f"少数派 error={data.get('error')}"}]
+        items = data.get("data") or []
+        results = []
+        for it in items[:limit]:
+            results.append({
+                "title": it.get("title") or "",
+                "summary": (it.get("summary") or "")[:250],
+                "id": it.get("id") or 0,
+                "url": f"https://sspai.com/post/{it.get('id', '')}",
+                "source": "少数派热榜",
+            })
+        return results
+    except Exception as e:
+        return [{"error": str(e)}]
+
+
 # ---------- 大模型调用 ----------
 def call_ollama(messages, temperature=0.4, max_tokens=8000, max_retries=2):
     """调用本地 Ollama（OpenAI 兼容接口）"""
@@ -617,6 +733,12 @@ def build_all():
     reuters_biz = fetch_reuters_business()
     cnbc = fetch_cnbc()
 
+    # 模块 5：需求雷达
+    bili_trending = fetch_bilibili_trending()
+    bili_popular = fetch_bilibili_popular()
+    v2ex_hot = fetch_v2ex_hot()
+    sspai_hot = fetch_sspai_hot()
+
     today = datetime.date.today().strftime("%Y-%m-%d")
 
     generate_one(
@@ -769,6 +891,132 @@ def build_all():
 【数据】
 {DATA}""",
     )
+
+    # demand 模块：两段式生成（先骨架后扩写），避免单次长 prompt 质量不稳
+    demand_data = {
+        "bilibili_trending": bili_trending,
+        "bilibili_popular": bili_popular,
+        "v2ex_hot": v2ex_hot,
+        "sspai_hot": sspai_hot,
+    }
+    if is_data_valid(demand_data):
+        print("\n=== 生成文章 [demand]: 需求雷达（两段式）===")
+        try:
+            data_str = json.dumps(demand_data, ensure_ascii=False, indent=2)
+
+            # 第一段：结构化初稿（只输出骨架，4000 token 以内）
+            draft_prompt = f"""你是资深产品经理。基于以下用户讨论数据，先做一份"结构化初稿"——只输出骨架和每个评估卡片的关键判断点，**不要展开成长文**。
+
+输入数据：
+{data_str}
+
+输出格式（严格按下面结构，每段 50-100 字即可）：
+
+## 今日需求概览
+- 主题1：xxx（来源：哪个平台，热度多少——必须用输入数据中的真实数字）
+- 主题2：xxx（来源：哪个平台，热度多少——必须用输入数据中的真实数字）
+
+## 今日需求 TOP 榜
+| 排名 | 需求描述 | 来源平台 | 热度指标 |
+|---|---|---|---|
+| 1 | ... | ... | ... |
+| 2 | ... | ... | ... |
+| 3 | ... | ... | ... |
+| 4 | ... | ... | ... |
+| 5 | ... | ... | ... |
+
+## 需求评估卡片（TOP 3）
+
+### 需求1：<标题>
+- 需求描述：xxx（50 字）
+- 紧迫度：X/10，依据：xxx
+- 用户画像：xxx
+- 付费意愿：xxx
+- 竞品现状：xxx
+- 技术可行性：xxx
+- 建议：⭐/🔍/❌ + 理由
+
+### 需求2：<标题>
+（同上 7 项）
+
+### 需求3：<标题>
+（同上 7 项）
+
+## 每日趋势总结
+- 趋势1：xxx
+- 趋势2：xxx
+
+**重要约束**：
+- 所有需求点必须严格来自输入数据的真实标题/关键词，不要编造
+- 所有热度数字（评论数/播放量）必须直接引用输入数据，不要凭空写"62%用户"这种编造统计
+- 如果输入数据中没有某个字段的具体数字，就写"数据不足"，不要编"""
+
+            draft = call_llm(
+                [{"role": "user", "content": draft_prompt}],
+                temperature=0.3,
+                max_tokens=4000,
+            )
+            print(f"  初稿完成，字数: {len(draft)}")
+
+            # 第二段：扩写到 3500-4000 字
+            expand_prompt = f"""你是资深产品经理。下面是一份"结构化初稿"，请把它扩写成 **3500-4000 字** 的完整博客文章。
+
+要求：
+1. 保留初稿的所有结构（概览/TOP榜/3个评估卡片/趋势总结）
+2. **每个评估卡片的 7 个字段**都要展开：
+   - 需求描述：扩写到 100-150 字（具体场景）
+   - 紧迫度评分依据：扩写到 80-100 字（引用真实数据）
+   - 用户画像：扩写到 60-80 字
+   - 付费意愿：扩写到 60-80 字（给具体区间）
+   - 竞品现状：扩写到 80-100 字（举 1-2 个具体例子）
+   - 技术可行性：扩写到 80-100 字（人天估算、技术难点）
+   - 建议：扩写到 60-80 字（具体理由）
+3. 概览部分扩写到 400-500 字，趋势总结扩写到 400-500 字
+4. TOP 榜保留 Markdown 表格格式
+5. **客观咨询报告风格**，不要抒情、不要鸡汤
+6. **严格禁止编造数据**：所有百分比、人数、金额、统计都必须来自初稿或输入数据，没有就写"数据不足"或"待调研"
+7. 直接输出完整 Markdown 正文，不要解释你的扩写思路
+
+== 初稿 ==
+{draft}
+"""
+
+            demand_content = call_llm(
+                [{"role": "user", "content": expand_prompt}],
+                temperature=0.4,
+                max_tokens=8000,
+            )
+            print(f"  终稿完成，字数: {len(demand_content)}")
+
+            # 手动写文件（不走 generate_one 的一次性 LLM 调用）
+            cover_url, cover_src = fetch_cover_image("radar signal analysis dashboard")
+            demand_content = insert_inline_images(demand_content, ["user feedback survey", "product opportunity analysis"])
+
+            now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            full_post = f"""---
+title: "需求雷达 · 今日用户吐槽与产品机会评估 · {today}"
+date: {now_str}
+cover: "{cover_url}"
+category: "需求雷达"
+tags:
+  - 需求分析
+  - 用户洞察
+  - 产品机会
+---
+
+{demand_content.strip()}
+
+---
+> 本文由 AI 自动抓取 + 大模型（{MODEL}）总结生成 · 封面图来源：{cover_src}
+"""
+            out_dir = os.path.join(OUTPUT_DIR, "demand")
+            os.makedirs(out_dir, exist_ok=True)
+            filepath = os.path.join(out_dir, f"auto-demand-{today}.md")
+            with open(filepath, "w", encoding="utf-8") as f:
+                f.write(full_post)
+            print(f"  ✅ 已生成: {filepath}")
+        except Exception as e:
+            print(f"  ⚠️  demand 模块两段式生成失败: {e}")
 
     print("\n✅ v3 全部生成完成！")
 
