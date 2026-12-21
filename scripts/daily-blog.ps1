@@ -4,6 +4,11 @@
 # 流程：load secrets -> git pull -> run ai_blog.py -> commit -> push source -> trigger deploy
 
 $ErrorActionPreference = "Continue"
+
+# 防止 Python 在计划任务环境（GBK 控制台）下输出 emoji 时 UnicodeEncodeError
+$env:PYTHONUTF8 = "1"
+$env:PYTHONIOENCODING = "utf-8"
+
 $repoDir = "D:\Blog"
 $logDir  = "$repoDir\logs"
 $dateStr = Get-Date -Format "yyyy-MM-dd"
